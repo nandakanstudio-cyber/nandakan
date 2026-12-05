@@ -51,9 +51,12 @@ test("rendered FuufuRingi privacy policy describes current production services",
     "Apple署名付き取引情報",
     "Formspree",
     "正確な位置情報を独自に取得しません",
+    "照合用ハッシュを、アプリの認証ユーザーID（UID）と関連付けて保存します",
+    "トークンもUIDごとに保存します",
   ]) {
-    assert.match(html, new RegExp(expected), expected);
+    assert.ok(html.includes(expected), expected);
   }
+  assert.doesNotMatch(html, /検証結果および元の取引IDを当方のデータベースへ保存せず/);
 });
 
 test("rendered FuufuRingi privacy policy states exact account deletion behavior", () => {
@@ -65,12 +68,15 @@ test("rendered FuufuRingi privacy policy states exact account deletion behavior"
     "削除済みユーザー",
     "夫婦ルームとその申請・コメントを削除",
     "もう一方の利用者のアカウントや投稿は削除しません",
-    "正常完了後7日間",
+    "削除制御記録として匿名UIDと処理状態を正常完了後7日間",
+    "アカウント別の購入照合トークンを削除します",
+    "照合用ハッシュと関連付けを解除した状態の記録を保持します",
+    "退会後に作った別のアカウントへ自動では引き継がれません",
   ]) {
     assert.match(html, new RegExp(expected), expected);
   }
 });
 
 test("rendered FuufuRingi privacy policy shows the audited revision date", () => {
-  assert.match(renderFuufuRingiPrivacy(), /制定日・最終更新日：2026年9月20日/);
+  assert.match(renderFuufuRingiPrivacy(), /制定日：2026年9月20日 ／ 最終更新日：2026年12月5日/);
 });

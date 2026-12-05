@@ -123,13 +123,15 @@ test('all 54 normal HTML pages include a single correctly resolved analytics scr
     }
   }
 });
-test('website privacy notice describes consent and Google without changing audited app policy date', () => {
+test('website privacy notice describes consent and Google with separately recorded app policy dates', () => {
   const main = fs.readFileSync(path.join(root, 'assets/js/main.js'), 'utf8');
   assert.match(main, /このウェブサイトのアクセス解析/);
   assert.match(main, /Google Analytics/);
   assert.match(main, /アクセス解析の設定/);
   assert.match(main, /policies\.google\.com\/privacy/);
-  assert.match(fs.readFileSync(path.join(root, 'assets/js/app-data.js'), 'utf8'), /privacyUpdated: "2026年9月20日"/);
+  const appData = fs.readFileSync(path.join(root, 'assets/js/app-data.js'), 'utf8');
+  assert.match(appData, /privacyEstablished: "2026年9月20日"/);
+  assert.match(appData, /privacyUpdated: "2026年12月5日"/);
 });
 
 test('mobile homepage consent controls reserve space above the existing 58px app rail', () => {
