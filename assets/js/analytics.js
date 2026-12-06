@@ -7,7 +7,7 @@
   const root = new URL("../../", script.src);
   const storageKey = `nandakan:analytics-consent:v1:${root.pathname}`;
   const disableKey = `ga-disable-${MEASUREMENT_ID}`;
-  const knownApps = { "6810217834": "fuufu-ringi" };
+  const knownApps = { "6810217834": "fuufu-ringi", "6820390181": "kinenbin", "6815161304": "tottecloud" };
   let started = false;
   let allowed = false;
 

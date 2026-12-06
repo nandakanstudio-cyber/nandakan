@@ -228,7 +228,7 @@
             <div class="stats-grid">
               <div class="stat-card reveal">
                 <div class="stat-number" style="color:var(--cobalt)">${apps.length}</div>
-                <div class="stat-label">開発中のアプリ</div>
+                <div class="stat-label">公開・開発中のアプリ</div>
               </div>
               <div class="stat-card reveal">
                 <div class="stat-number" style="color:var(--green)">Swift</div>

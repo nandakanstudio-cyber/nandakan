@@ -710,11 +710,12 @@ h1, h2, h3 { line-height: 1.35; margin: 0 0 0.5em; }
 }
 
 @media (max-width: 640px) {
+  .header-inner { min-height: 54px; }
   .menu-button { display: block; }
   .nav {
     display: none;
     position: absolute;
-    top: 66px;
+    top: 54px;
     left: 0;
     right: 0;
     flex-direction: column;
@@ -733,18 +734,18 @@ h1, h2, h3 { line-height: 1.35; margin: 0 0 0.5em; }
   .profile-hero-card { flex-direction: column; text-align: center; padding: 32px 24px; }
   .operator-card { align-items: flex-start; flex-direction: column; padding: 28px 24px; }
   .app-list-card { flex-direction: column; align-items: flex-start; gap: 18px; }
-  .detail-hero { padding: 20px 0 36px; }
-  .detail-hero .breadcrumbs { margin-bottom: 12px; }
-  .detail-layout { display: grid; grid-template-columns: 72px minmax(0, 1fr); column-gap: 16px; row-gap: 0; align-items: start; }
-  .detail-layout .app-icon { grid-column: 1; grid-row: 1 / span 3; width: 72px; height: 72px; font-size: 16px; align-self: center; }
+  .detail-hero { padding: 12px 0 28px; }
+  .detail-hero .breadcrumbs { margin-bottom: 6px; }
+  .detail-layout { display: grid; grid-template-columns: 64px minmax(0, 1fr); column-gap: 14px; row-gap: 0; align-items: start; }
+  .detail-layout .app-icon { grid-column: 1; grid-row: 1 / span 3; width: 64px; height: 64px; font-size: 15px; align-self: center; }
   .detail-copy { display: contents; }
-  .detail-copy .status { grid-column: 2; grid-row: 1; justify-self: start; }
-  .detail-copy h1 { grid-column: 2; grid-row: 2; font-size: clamp(24px, 7.2vw, 32px); margin: 6px 0 4px; line-height: 1.2; }
-  .detail-copy .category { grid-column: 2; grid-row: 3; font-size: 12px; margin: 0; line-height: 1.45; }
-  .detail-copy .lead { grid-column: 1 / -1; margin: 14px 0 0; font-size: 15px; line-height: 1.65; }
-  .detail-copy .detail-cta { grid-column: 1 / -1; margin-top: 14px; }
-  .detail-copy .detail-cta .button { padding: 12px 24px; font-size: 15px; }
-  .detail-copy .legal-links { grid-column: 1 / -1; margin-top: 16px; }
+  .detail-copy .status { grid-column: 2; grid-row: 1; justify-self: start; padding: 4px 12px; }
+  .detail-copy h1 { grid-column: 2; grid-row: 2; font-size: clamp(24px, 7.2vw, 32px); margin: 4px 0 2px; line-height: 1.2; }
+  .detail-copy .category { grid-column: 2; grid-row: 3; font-size: 12px; margin: 0; line-height: 1.4; }
+  .detail-copy .lead { grid-column: 1 / -1; margin: 10px 0 0; font-size: 14.5px; line-height: 1.55; }
+  .detail-copy .detail-cta { grid-column: 1 / -1; margin-top: 10px; }
+  .detail-copy .detail-cta .button { padding: 10px 22px; min-height: 44px; font-size: 14.5px; }
+  .detail-copy .legal-links { grid-column: 1 / -1; margin-top: 14px; }
   .section { padding: 68px 0; }
 }
 

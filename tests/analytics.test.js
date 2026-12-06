@@ -88,20 +88,25 @@ test('blocked storage still requires choice and does not break consent UI', () =
   s.click('nandakan-analytics-allow');
   assert.equal(s.googleScripts().length, 1);
 });
-test('only the verified App Store destination produces the app-specific event', () => {
+test('only the three verified App Store destinations produce app-specific events', () => {
   const s = setup();
   const emit = href => s.events.click({ target: { closest() { return { href }; } } });
   const store = 'https://apps.apple.com/jp/app/name/id6810217834?secret=hidden#token';
-  emit(store); assert.equal(s.commands().length, 0);
+  const kinenbin = 'https://apps.apple.com/jp/app/id6820390181';
+  const tottecloud = 'https://apps.apple.com/jp/app/id6815161304';
+  for (const target of [store, kinenbin, tottecloud]) emit(target);
+  assert.equal(s.commands().length, 0);
   s.click('nandakan-analytics-allow');
-  emit(store);
+  for (const target of [store, kinenbin, tottecloud]) emit(target);
   emit('https://apps.apple.com.evil.test/app/id6810217834');
   emit('https://apps.apple.com/jp/app/id999999999');
   emit('mailto:secret@example.com');
   const events = s.commands().filter(c => c[0] === 'event' && c[1] === 'app_store_click');
-  assert.equal(events.length, 1);
-  assert.equal(events[0][2].app_slug, 'fuufu-ringi');
-  assert.equal(events[0][2].app_store_id, '6810217834');
+  assert.deepEqual(events.map(([, , event]) => [event.app_store_id, event.app_slug]), [
+    ['6810217834', 'fuufu-ringi'],
+    ['6820390181', 'kinenbin'],
+    ['6815161304', 'tottecloud']
+  ]);
   assert.ok(!JSON.stringify(events).includes('hidden'));
   assert.ok(!JSON.stringify(events).includes('token'));
 });
@@ -111,11 +116,17 @@ test('withdrawing in another tab immediately stops this page too', () => {
   assert.equal(s.window[`ga-disable-${id}`], true);
   assert.equal(s.window.reloaded, true);
 });
-test('all 54 normal HTML pages include a single correctly resolved analytics script and stylesheet', () => {
+test('the 54 site pages load consent controls and the two standalone LoveType16 policies have no tracking', () => {
   const files = fs.readdirSync(root, { recursive: true }).filter(p => p.endsWith('.html') && !p.startsWith('.git') && !p.startsWith('google'));
-  assert.equal(files.length, 54);
+  const standalone = ['privacy_lovetype16.html', 'terms_lovetype16.html'];
+  assert.ok(standalone.every(file => files.includes(file)));
+  assert.equal(files.length - standalone.length, 54);
   for (const file of files) {
     const html = fs.readFileSync(path.join(root, file), 'utf8');
+    if (standalone.includes(file)) {
+      assert.doesNotMatch(html, /<script\b|googletagmanager\.com|google-analytics\.com/i, file);
+      continue;
+    }
     for (const [asset, pattern] of [['assets/js/analytics.js', /<script[^>]*src="([^"]*analytics\.js[^\"]*)"[^>]*defer[^>]*>/g], ['assets/css/analytics.css', /<link[^>]*href="([^"]*analytics\.css[^\"]*)"[^>]*>/g]]) {
       const matches = [...html.matchAll(pattern)];
       assert.equal(matches.length, 1, file + ' loads ' + asset);
