@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="GigaScopeの使い方や不具合、データに関するご案内です。">
+  <title>GigaScope サポート | NANDAKAN</title>
+  <link rel="stylesheet" href="../../assets/css/style.css?v=20261206-51v4">
+  <link rel="icon" type="image/svg+xml" href="../../assets/images/favicon.svg">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../../" aria-label="なんだかん ホーム">
+        <span class="brand-mark" aria-hidden="true">N</span>
+        <span>なんだかん</span>
+      </a>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="メニューを開く"><span></span></button>
+      <nav class="nav" id="site-nav" aria-label="メインナビゲーション">
+        <a href="../../apps/">アプリ</a>
+        <a href="../../support/" aria-current="page">サポート</a>
+        <a href="../../profile/">プロフィール</a>
+        <a href="../../contact/">おはなし</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section class="page-hero"><div class="container">
+      <div class="breadcrumbs"><a href="../../">Home</a> / <a href="../">サポート</a> / GigaScope</div>
+      <div class="page-label">APP SUPPORT</div>
+      <h1>GigaScope<br>サポート</h1>
+      <p>GigaScopeの使い方や不具合、データに関するご案内です。</p>
+      <nav class="legal-links" aria-label="アプリの関連情報">
+        <a class="button" href="../../apps/gigascope/">アプリの紹介</a>
+        <a class="button" href="../../privacy/gigascope/">プライバシーポリシー</a>
+
+        <a class="button" href="#english" lang="en">English</a>
+      </nav>
+    </div></section>
+    <article class="container legal support-article">
+      <section>
+        <h2>はじめに</h2>
+        <p>通信プランの容量と毎月の更新日を設定できます。予定ごとに使うデータ量の目安を登録して、モバイルデータの使い方を計画できます。</p>
+      </section>
+      <section>
+        <h2>よくあるご質問</h2>
+        <h3>「この環境では計測を確認できません」と表示されます</h3>
+        <p>バージョン1.0では、モバイル通信量の自動計測は準備中です。計測を確認できないときは、アプリやウィジェットに使用量と残量は表示されません。残量が不明な場合は日次予算の目安も表示されません。契約上の使用量や残量は、通信会社のアプリや会員ページなどでご確認ください。</p>
+        <h3>ウィジェットを追加するには？</h3>
+        <p>iPhoneのホーム画面でウィジェットの追加を開き、「GigaScope」を検索して、小または中サイズを選んでください。</p>
+        <h3>端末に保存したデータを削除するには？</h3>
+        <p>「設定」から「すべてのデータを削除」を選び、確認画面で「データを削除」を選択します。通信量の履歴、プランと予約、ウィジェットの表示用データ、予約済みの通知が削除されます。</p>
+      </section>
+      <section>
+        <h2>不具合を報告する</h2>
+        <p>端末の機種、iOSとGigaScopeのバージョン、発生した画面と操作手順、表示されたメッセージをお知らせください。スクリーンショットを添える際は、個人情報を隠してください。</p>
+      </section>
+      <section>
+        <h2>運営・連絡先</h2>
+        <p>運営：NANDAKAN<br>メール：<a href="mailto:nandakan.studio@gmail.com">nandakan.studio@gmail.com</a></p>
+      </section>
+      <section id="english" lang="en">
+        <h2>GigaScope support</h2>
+        <p>Set your mobile plan allowance and monthly renewal day. Add estimates for upcoming activities to plan your mobile data use.</p>
+        <h3>Why is measurement unavailable?</h3>
+        <p>Automatic cellular data measurement is not enabled in version 1.0. When measurement is unavailable, the app and its widget do not show numerical values for usage or remaining data. The daily budget estimate is also unavailable if remaining data is unknown. Check your carrier’s app or website for official figures.</p>
+        <h3>How do I add a widget?</h3>
+        <p>Open the widget picker on your iPhone Home Screen, search for GigaScope, then choose the small or medium widget.</p>
+        <h3>How do I delete my data?</h3>
+        <p>In Settings, choose Delete all data and confirm the deletion. This removes usage history, plans and reservations, the widget snapshot, and scheduled notifications.</p>
+        <h3>Contact NANDAKAN</h3>
+        <p>Email <a href="mailto:nandakan.studio@gmail.com">nandakan.studio@gmail.com</a> with your iPhone model, iOS and app versions, the steps you took, and any error message you saw. Please hide personal information in screenshots.</p>
+      </section>
+    </article>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <div class="footer-brand-mark" aria-hidden="true">N</div>
+        <span>なんだかん</span>
+      </div>
+      <div class="footer-links">
+        <a href="../../support/">サポート</a>
+        <a href="../../privacy/">プライバシー</a>
+        <a href="../../terms/">利用規約</a>
+        <a href="../../contact/">おはなし</a>
+      </div>
+      <span class="copyright">© 2026 NANDAKAN</span>
+    </div>
+  </footer>
+  <script>
+    const menuButton = document.querySelector(".menu-button");
+    const nav = document.getElementById("site-nav");
+    menuButton.addEventListener("click", () => {
+      const isOpen = nav.classList.toggle("open");
+      menuButton.setAttribute("aria-expanded", String(isOpen));
+      menuButton.setAttribute("aria-label", isOpen ? "メニューを閉じる" : "メニューを開く");
+    });
+  </script>
+</body>
+</html>
