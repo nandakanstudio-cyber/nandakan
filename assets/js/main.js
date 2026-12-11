@@ -331,6 +331,15 @@
   }
 
   function privacySections(app) {
+    if (app.slug === "fuufu-todo") {
+      return [
+        ["はじめに", "<p>NANDAKANは、夫婦TODOを提供するため、次のように情報を取り扱います。</p>"],
+        ["取り扱う情報と目的", "<p>Appleでのログインでは、Appleの認証サービスとGoogleのFirebase Authenticationを利用します。アカウントの識別情報と、利用者が入力したニックネーム、家庭の名前、参加・招待の情報を、ログイン、共有相手の確認、不正利用の防止に使います。</p><p>タスク名、メモ、担当、予定・完了・履歴、「ありがとう」などの気持ちと添えたメッセージ、利用者設定は、保存・同期・表示に使います。共有する内容は、同じ共有に参加している相手に表示されます。通知を使う場合は、通知設定や端末への配信に必要な識別情報を使います。</p><p>「利用状況の共有」に同意した場合、アプリの利用状況を改善に役立てます。選択はアプリの設定から変更できます。サービスの維持や障害対応には、必要な範囲で技術的な情報を取り扱います。広告のために他社のサービスを横断して利用者を追跡することはありません。</p>"],
+        ["保存先と保持", "<p>共有データはGoogleのFirebase（Cloud Firestoreの東京リージョン）に保存します。一部の下書きや表示用データは端末にも保存されます。認証・通知などではAppleやGoogleのサービスが情報を処理します。機能提供や問い合わせ対応、安全管理、法令への対応に必要な範囲で保持します。</p><p>サービスの維持や安全管理に使う運用ログの保持は30日、必須の監査ログは400日の設定です。退会後もログが保持期間中に残ることがあります。定期バックアップの作成は現在設定していません。</p>"],
+        ["アカウントとデータを削除する", "<p>「設定」→「共有とアカウント」→「アカウント削除前に内容を確認」から削除を申請できます。処理が完了するとアカウント、本人のプロフィールや端末登録などを削除します。相手が残る場合は共有記録を相手に引き継ぎ、記録に書いた本文も残ります。最後の1人が退会する場合は、確認した共有記録も削除対象です。</p>"],
+        ["お問い合わせ", "<p>情報の取り扱いや削除については、<a href=\"mailto:nandakan.studio@gmail.com\">nandakan.studio@gmail.com</a> までご連絡ください。重要な変更はこのページなどでお知らせします。</p>"]
+      ];
+    }
     if (app.slug === "fuufu-ringi") {
       return [
         ["1. 事業者名・対象アプリ", `<p>事業者名（開発者名）：${escapeHtml(site.developer)}<br>対象アプリ：${escapeHtml(app.name)}</p>`],
@@ -403,7 +412,7 @@
       ["privacy/#website-analytics", "このサイトのアクセス解析"]
     ];
     if (app.hasAccount) privacyLinks.push([`account-deletion/${app.slug}/`, "データ削除の案内"]);
-    const draftNote = app.slug === "fuufu-ringi" || (!isPrivacy && app.slug === "kinenbin")
+    const draftNote = app.slug === "fuufu-ringi" || (!isPrivacy && app.slug === "kinenbin") || (isPrivacy && app.slug === "fuufu-todo")
       ? ""
       : '<p class="draft-note"><strong>仮文面：</strong>本ページは公開準備用のひな形です。アプリの実装・利用サービスに合わせ、公開前に内容をご確認ください。</p>';
     return `
@@ -420,7 +429,7 @@
           ${sections.map(([heading, content]) => `<section><h2>${heading}</h2>${content}</section>`).join("")}
           <p class="legal-meta">${isPrivacy && app.privacyEstablished
             ? `制定日：${escapeHtml(app.privacyEstablished)} ／ 最終更新日：${escapeHtml(app.privacyUpdated)}`
-            : `制定日・最終更新日：${escapeHtml(isPrivacy ? (app.privacyUpdated || site.updated) : (app.termsUpdated || site.updated))}`}</p>
+            : `制定日・最終更新日：${escapeHtml(isPrivacy ? (app.slug === "fuufu-todo" ? "2026年12月11日" : (app.privacyUpdated || site.updated)) : (app.termsUpdated || site.updated))}`}</p>
         </article>
       </main>`;
   }
@@ -442,6 +451,16 @@
   }
 
   function supportSections(app) {
+    if (app.slug === "fuufu-todo") {
+      return [
+        ["はじめに", "<p>夫婦TODOは、ふたりの家事や予定をひとつにまとめて、担当と進み具合を確認できるアプリです。</p>"],
+        ["使い始める", "<p>「Appleで続ける」でサインインします。「新しく共有を作る」を選び、共有の名前とニックネームを入力して「共有を作成」を押します。ひとりでも、すぐにタスクを追加・完了できます。相手と使う場合は「相手を招待する」から招待を送り、相手は「招待で参加する」を選びます。招待は参加してほしい相手にだけ送ってください。</p>"],
+        ["タスクや気持ちを共有する", "<p>「今日」の「追加」から、やること・担当・予定日などを入力します。タスクの丸を押すと完了します。「ふたり」の「気持ちを送る」からは、「ありがとう」などを送れます。共有の名前、参加情報、タスク、メモや気持ちはGoogleのFirebaseに保存され、参加している相手と同期されます。</p>"],
+        ["共有が開けないとき", "<p>通信を確認し、「共有を開けませんでした」と表示されたら、通信が戻ってから「もう一度確認」を押してください。保存や送信の結果を確認中の場合は、操作を繰り返さず結果を確認してください。未送信の下書きがある場合は、確認が済むまでアプリの削除を控えてください。</p>"],
+        ["アカウントとデータを削除する", "<p>「設定」→「共有とアカウント」→「アカウント削除前に内容を確認」で対象を確認し、画面の案内に沿って削除を申請します。共有相手が残る場合は、相手に引き継がれる記録があります。削除後に共有相手に残る内容は、申請前の画面とプライバシーポリシーで確認できます。</p>"],
+        ["お問い合わせ", "<p>運営はNANDAKANです。ご質問や削除手続きのご相談は、<a href=\"mailto:nandakan.studio@gmail.com\">nandakan.studio@gmail.com</a> までご連絡ください。アプリとiOSのバージョン、画面に出た案内、操作手順を添えていただけると確認しやすくなります。画像を送るときは、氏名、メールアドレス、招待コード、共有の内容を隠してください。</p>"]
+      ];
+    }
     if (app.slug === "fuufu-ringi") {
       return [
         ["はじめに", `<p>夫婦稟議は、家族の相談ごとを申請・承認の形で整理するアプリです。<a href="${escapeHtml(app.storeUrl)}">App Storeでダウンロード</a>できます。使い方のご質問や不具合の報告、ご要望はこのページの窓口からお寄せください。</p>`],
