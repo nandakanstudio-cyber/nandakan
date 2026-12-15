@@ -51,7 +51,7 @@ test("Kinenbin terms render without the preparation-template notice", () => {
 
 // Catch broadening the new exception to unrelated apps or privacy pages.
 test("the Kinenbin terms exception leaves generic legal routes unchanged", () => {
-  const otherTerms = renderLegal("terms-detail", "fuufu-todo");
+  const otherTerms = renderLegal("terms-detail", "ato-nankai");
   assert.match(otherTerms, /class="draft-note"/);
   assert.match(otherTerms, /本アプリには広告が表示される場合があります/);
   const genericPrivacy = renderLegal("privacy-detail", "kinenbin");
